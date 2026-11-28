@@ -1,0 +1,11 @@
+item,detail
+What this file is,"9030 rows = question x model, for every model that has been run on each question set. 3010 questions (set1: 280 questions, set2: 280 questions, set3: 560 questions, set4: 280 questions, set5: 602 questions, set6: 1008 questions); 3 models. See the Coverage sheet."
+question_set,"set1 = the original 280 MMLU-Pro questions (20 per category, seed 42). set2 = the next 280 from the same seeded shuffle of the MMLU-Pro test split, 20 per category, no overlap with set1. set3 = 560 more (40 per category), the next positions of the same shuffle; items whose question text repeats an earlier one (ignoring spacing/punctuation) were skipped and replaced by the following item. set4 = 280 more (20 per category), continuing the same shuffle with the same duplicate rule. set5 = 602 more (43 per category), same shuffle and rule. set6 = 1008 more (72 per category), same shuffle and rule."
+Row shape,"Sorted by question_set, question_id, then llm_model."
+API route,"Which API served each model x set is in the Coverage sheet. Runs through the team LiteLLM proxy (Google API) and through OpenRouter used the same prompt, JSON answer schema and default sampling. Treat route as a possible confound where it differs within a model."
+Run results,it_1..it_10 are the 10 letters that model gave. n_correct / n_fail / fail_rate summarize them. '-' means the reply did not parse.
+Corpus / prompt features,"All promptfeat measurements plus exam-trap flags, computed on question stem + lettered options. Identical recipe for every set (set1 values reproduce the original workbook exactly). Same values repeat on every model row of a question."
+Model features,Specs for the model on this row only.
+Sheet: Coverage,Rows per model and question set.
+Sheet: Questions,The dataset (also saved as mmlu_10trial_dataset_3families.csv).
+Sheet: Feature_Dictionary,What each column means. Top-30 rank is noted where it exists.

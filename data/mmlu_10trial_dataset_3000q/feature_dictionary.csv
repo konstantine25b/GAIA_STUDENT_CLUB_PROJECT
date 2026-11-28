@@ -1,0 +1,179 @@
+group,column,rank,what it measures
+Question and run,question_set,,which question sample the row belongs to (set1-set6)
+Question and run,question_id,,MMLU-Pro question id
+Question and run,question_category,,subject
+Question and run,question,,question stem
+Question and run,options,,lettered choices as a JSON list
+Question and run,correct_answer,,gold letter
+Question and run,llm_model,,which model produced it_1..it_10 on this row
+Question and run,it_1 ... it_10,,letter returned on each of 10 calls; '-' if unparsed
+Question and run,n_correct,,how many of the 10 matched the gold letter
+Question and run,n_fail,,10 minus n_correct; unparsed counts as wrong
+Question and run,n_blank,,how many of the 10 did not parse to a letter
+Question and run,fail_rate,,n_fail / 10 for this question x model
+Corpus / Size and shape,f_question_length_chars,,"Length of the prompt in characters, including spaces and punctuation."
+Corpus / Size and shape,f_question_length_words,,Length of the prompt in whitespace-separated words.
+Corpus / Size and shape,f_context_token_count,20.0,Length of the prompt in GPT-style BPE tokens.
+Corpus / Size and shape,f_n_sentences,,How many sentences the prompt contains.
+Corpus / Size and shape,f_n_lines,,How many non-empty lines the prompt has.
+Corpus / Size and shape,f_n_clauses,29.0,"How many clauses the prompt contains, counted from the dependency parse."
+Corpus / Size and shape,f_avg_words_per_sentence,,Average sentence length in words.
+Corpus / Size and shape,f_avg_chars_per_word,,Average word length in characters.
+Corpus / Size and shape,f_max_word_len,2.0,Length of the longest word.
+Corpus / Size and shape,f_long_word_ratio,,Share of words that are seven characters or longer.
+Corpus / Size and shape,f_tokens_per_word,,"BPE tokens per word, i.e. how badly the tokenizer has to split this vocabulary."
+Corpus / Size and shape,f_punctuation_density,,Share of characters that are punctuation.
+Corpus / Size and shape,f_whitespace_ratio,,Share of characters that are whitespace.
+Corpus / Size and shape,f_uppercase_char_ratio,,Share of letters that are uppercase.
+Corpus / Size and shape,f_digit_char_ratio,,Share of characters that are digits.
+Corpus / Readability and lexical difficulty,f_question_complexity_score,,Estimated US school grade level needed to read the prompt.
+Exam-item traps,f_is_readability_reliable,,Whether the prompt is long enough for readability scores to mean anything.
+Corpus / Readability and lexical difficulty,f_flesch_reading_ease,,Reading-ease score; higher is easier.
+Corpus / Readability and lexical difficulty,f_gunning_fog,,Gunning fog index: years of education implied by the wording.
+Corpus / Readability and lexical difficulty,f_coleman_liau_index,,Readability from letter and sentence counts rather than syllables.
+Corpus / Readability and lexical difficulty,f_dale_chall_score,,"Dale-Chall score, based on a list of words familiar to fourth-graders."
+Corpus / Readability and lexical difficulty,f_difficult_word_count,17.0,How many words are outside the Dale-Chall list of familiar words.
+Corpus / Readability and lexical difficulty,f_difficult_word_ratio,,Share of words that are outside the Dale-Chall familiar list.
+Corpus / Readability and lexical difficulty,f_avg_syllables_per_word,,Average syllable count per word.
+Corpus / Readability and lexical difficulty,f_polysyllable_count,,How many words have three or more syllables.
+Corpus / Readability and lexical difficulty,f_type_token_ratio,28.0,Distinct words divided by total words.
+Corpus / Readability and lexical difficulty,f_root_type_token_ratio,,Vocabulary richness corrected for length (Guiraud's index).
+Corpus / Readability and lexical difficulty,f_mtld,,Measure of Textual Lexical Diversity: mean run length before vocabulary starts repeating.
+Corpus / Readability and lexical difficulty,f_word_entropy,,"Shannon entropy of the word distribution, in bits."
+Corpus / Readability and lexical difficulty,f_char_entropy,,"Shannon entropy of the character distribution, in bits."
+Corpus / Readability and lexical difficulty,f_stopword_ratio,,"Share of words that are function words (the, of, is ...)."
+Corpus / Readability and lexical difficulty,f_content_word_count,14.0,How many words carry retrievable content.
+Corpus / Rarity and vocabulary,f_mean_word_zipf,,Average corpus frequency of the words in the prompt.
+Corpus / Rarity and vocabulary,f_min_word_zipf,6.0,Corpus frequency of the rarest word in the prompt.
+Corpus / Rarity and vocabulary,f_rare_word_count,10.0,How many words have a Zipf frequency below 3.0.
+Corpus / Rarity and vocabulary,f_rare_word_ratio,,Share of words with a Zipf frequency below 3.0.
+Corpus / Rarity and vocabulary,f_jargon_ratio,27.0,Share of content words that look like specialist terminology.
+Corpus / Rarity and vocabulary,f_oov_like_count,11.0,How many tokens look like identifiers rather than English words.
+Corpus / Rarity and vocabulary,f_max_bpe_fertility,,The largest number of BPE tokens a single word costs.
+Corpus / Question structure,f_question_type,1.0,The leading question word of the actual question.
+Corpus / Question structure,f_question_type_secondary,,"The second distinct question word, when the prompt asks two kinds of thing."
+Corpus / Question structure,f_wh_word_count,,How many interrogative wh-words the prompt contains.
+Corpus / Question structure,f_distinct_wh_count,,How many different wh-words the prompt uses.
+Corpus / Question structure,f_question_mark_count,,How many question marks the prompt contains.
+Corpus / Question structure,f_ends_with_question_mark,,Whether the prompt ends with a question mark.
+Exam-item traps,f_is_wh_question,,Whether the prompt is a wh-question.
+Exam-item traps,f_is_yes_no_question,19.0,Whether the prompt is a yes/no question.
+Exam-item traps,f_is_imperative,,Whether the prompt is phrased as a command rather than a question.
+Corpus / Question structure,f_primary_task_verb,,"The operation the prompt asks for, as a normalised label."
+Corpus / Question structure,f_sub_question_count,,How many separate things the prompt asks for.
+Exam-item traps,f_is_multi_part,23.0,Whether the prompt asks more than one thing.
+Corpus / Question structure,f_has_enumeration_request,,Whether the prompt asks for a set of items rather than a single answer.
+Corpus / Question structure,f_requested_item_count,,How many items the prompt explicitly asks for.
+Corpus / Question structure,f_max_parse_depth,,Depth of the deepest dependency tree in the prompt.
+Corpus / Retrieval anchors,f_named_entity_hint,,"How many named things (people, organisations, places, works, products) the prompt mentions."
+Corpus / Retrieval anchors,f_entity_count,,"Total number of entity spans spaCy finds, including dates and quantities."
+Corpus / Retrieval anchors,f_distinct_entity_types,,How many different entity types appear.
+Corpus / Retrieval anchors,f_entity_person_count,,How many people are named.
+Corpus / Retrieval anchors,f_entity_org_count,,How many organisations or groups are named.
+Corpus / Retrieval anchors,f_entity_place_count,,How many places are named.
+Corpus / Retrieval anchors,f_entity_work_count,,"How many works, products, events or laws are named."
+Corpus / Retrieval anchors,f_proper_noun_token_count,,How many tokens are proper nouns.
+Corpus / Retrieval anchors,f_acronym_count,,How many all-caps acronyms appear.
+Corpus / Retrieval anchors,f_quoted_span_count,,How many quoted or backticked phrases the prompt contains.
+Corpus / Retrieval anchors,f_quoted_span_word_count,,Total number of words inside quoted phrases.
+Corpus / Retrieval anchors,f_has_url,,Whether the prompt contains a URL.
+Corpus / Retrieval anchors,f_has_email,,Whether the prompt contains an email address.
+Corpus / Retrieval anchors,f_has_file_path,30.0,Whether the prompt names a file or path.
+Corpus / Retrieval anchors,f_has_code_span,,Whether the prompt contains code.
+Corpus / Retrieval anchors,f_has_math_expression,,Whether the prompt contains a mathematical expression.
+Corpus / Retrieval anchors,f_id_like_token_count,,"How many tokens look like identifiers, versions, tickets or hashes."
+Corpus / Retrieval anchors,f_numeral_count,,How many numbers the prompt states as facts.
+Corpus / Retrieval anchors,f_percent_count,,How many percentages the prompt states.
+Corpus / Retrieval anchors,f_currency_count,,How many monetary amounts the prompt states.
+Corpus / Retrieval anchors,f_unit_count,,How many measurements with units the prompt states.
+Corpus / Retrieval anchors,f_anchor_count,,Total number of concrete things in the prompt that a retriever can match on.
+Corpus / Retrieval anchors,f_anchor_density,,Anchors per content word.
+Corpus / Temporal constraints,f_has_temporal_constraint,,Whether the prompt restricts the answer in time.
+Corpus / Temporal constraints,f_temporal_expression_count,,How many separate time expressions the prompt contains.
+Corpus / Temporal constraints,f_temporal_type,,What kind of time constraint the prompt uses.
+Corpus / Temporal constraints,f_has_relative_recency,25.0,Whether the prompt asks for whatever is newest rather than a fixed date.
+Corpus / Temporal constraints,f_year_count,,How many four-digit years the prompt names.
+Corpus / Temporal constraints,f_year_min,,The earliest year named in the prompt.
+Corpus / Temporal constraints,f_year_max,,The latest year named in the prompt.
+Corpus / Temporal constraints,f_year_span,,How many years the prompt's time window covers.
+Corpus / Temporal constraints,f_has_date_like,,Whether the prompt contains a full date or quarter.
+Corpus / Reasoning and multi-hop,f_contains_negation,24.0,Whether the prompt uses a negation word.
+Corpus / Reasoning and multi-hop,f_negation_count,,How many negation words the prompt contains.
+Corpus / Reasoning and multi-hop,f_has_exclusion,,Whether the prompt carves out an exception.
+Exam-item traps,f_is_comparison,21.0,Whether the prompt compares two or more things.
+Corpus / Reasoning and multi-hop,f_comparison_target_count,,How many things are being compared.
+Corpus / Reasoning and multi-hop,f_causal_flag,22.0,Whether the prompt asks about causes or effects.
+Corpus / Reasoning and multi-hop,f_aggregation_flag,7.0,"Whether the prompt asks for a count, total, ranking or extreme."
+Corpus / Reasoning and multi-hop,f_conditional_flag,,Whether the prompt is conditional or hypothetical.
+Corpus / Reasoning and multi-hop,f_requires_synthesis_flag,,Whether answering means combining several sources rather than quoting one.
+Corpus / Reasoning and multi-hop,f_boolean_operator_count,,How many explicit boolean operators (uppercase AND / OR / NOT) the prompt uses.
+Corpus / Reasoning and multi-hop,f_nested_modifier_depth,,How deeply noun phrases are nested inside one another.
+Corpus / Reasoning and multi-hop,f_hop_estimate,,Estimated number of retrieval hops needed to answer.
+Corpus / Reasoning and multi-hop,f_constraint_count,,How many restrictive conditions the prompt places on a valid answer.
+Corpus / Domain and register,f_question_category,16.0,"Coarse type of the ask, chosen by weighted evidence rather than first-match-wins."
+Corpus / Domain and register,f_question_category_score,,How much evidence supported the winning category.
+Corpus / Domain and register,f_domain_hint,4.0,"Subject area of the prompt, from keyword lexicons."
+Corpus / Domain and register,f_language_code,,Detected language of the prompt.
+Corpus / Domain and register,f_language_confidence,,How confident the language detection is.
+Exam-item traps,f_is_english,,Whether the prompt is in English.
+Corpus / Domain and register,f_non_ascii_ratio,26.0,Share of characters outside plain ASCII.
+Corpus / Domain and register,f_emoji_count,,How many emoji the prompt contains.
+Corpus / Domain and register,f_politeness_filler_count,,How many courtesy phrases the prompt contains.
+Corpus / Prompt-engineering artifacts,f_has_few_shot_examples,,Whether the prompt includes worked examples.
+Corpus / Prompt-engineering artifacts,f_few_shot_example_count,,How many worked examples the prompt includes.
+Corpus / Prompt-engineering artifacts,f_template_repetition_score,,How similar the prompt's lines are to each other.
+Corpus / Prompt-engineering artifacts,f_prompt_contains_system_instructions,,Whether the prompt carries a system or instruction block.
+Corpus / Prompt-engineering artifacts,f_instruction_line_count,,How many sentences are instructions rather than the question.
+Corpus / Prompt-engineering artifacts,f_instruction_char_ratio,,Share of the prompt taken up by instructions.
+Corpus / Prompt-engineering artifacts,f_has_role_prompt,,Whether the prompt assigns the model a persona.
+Corpus / Prompt-engineering artifacts,f_has_output_format_request,,Whether the prompt demands a particular answer format.
+Corpus / Prompt-engineering artifacts,f_output_format,,Which answer format the prompt asks for.
+Corpus / Prompt-engineering artifacts,f_has_length_limit,,Whether the prompt limits the answer length.
+Corpus / Prompt-engineering artifacts,f_has_context_block,,Whether the prompt contains a pasted context block.
+Corpus / Prompt-engineering artifacts,f_context_block_char_ratio,,Share of the prompt that is pasted context.
+Corpus / Prompt-engineering artifacts,f_has_citation_request,,Whether the prompt asks for sources or citations.
+Corpus / Prompt-engineering artifacts,f_has_chain_of_thought_cue,,Whether the prompt asks the model to reason step by step.
+Corpus / Prompt-engineering artifacts,f_core_question_ratio,18.0,"Share of the prompt that is the actual question, after removing instructions, examples and pasted context."
+Corpus / Ambiguity and underspecification,f_unresolved_pronoun_count,,How many pronouns have nothing in the prompt to refer back to.
+Corpus / Ambiguity and underspecification,f_has_dangling_reference,,Whether the prompt points at context that was never included.
+Corpus / Ambiguity and underspecification,f_vague_term_count,,How many placeholder words the prompt uses instead of naming things.
+Corpus / Ambiguity and underspecification,f_vague_quantifiers_count,,How many imprecise quantifiers the prompt uses.
+Corpus / Ambiguity and underspecification,f_hedge_word_count,,How many hedging words the prompt uses.
+Corpus / Ambiguity and underspecification,f_definite_np_without_entity_count,,How many `the ...` phrases name no specific entity.
+Corpus / Ambiguity and underspecification,f_missing_subject_flag,,Whether the prompt is a fragment with no verb at all.
+Corpus / Ambiguity and underspecification,f_anchor_free_flag,,Whether the prompt contains no retrieval anchor at all.
+Exam-item traps,f_is_ambiguous,15.0,Whether the prompt is too underspecified to retrieve for.
+Corpus / Ambiguity and underspecification,f_underspecification_score,,"How underspecified the prompt is, on a 0 to 1 scale."
+Corpus / Composite risk scores,f_retrieval_anchor_score,,"How well anchored the query is, from 0 (nothing to match on) to 1 (richly anchored)."
+Corpus / Composite risk scores,f_multi_need_score,,"How many separate information needs the query bundles, on a 0 to 1 scale."
+Corpus / Composite risk scores,f_lexical_rarity_score,,"How likely the query's vocabulary is to be absent from a corpus, on a 0 to 1 scale."
+Corpus / Composite risk scores,f_temporal_risk_score,,"How much the query depends on the index being current, on a 0 to 1 scale."
+Corpus / Composite risk scores,f_retrieval_difficulty_score,,"Overall estimated risk that retrieval fails for this prompt, from 0 to 1."
+Exam-item traps,f_is_except_ask,13.0,Whether the question is an except / NOT / least / incorrect item.
+Exam-item traps,f_is_best_answer_judgment,8.0,Whether the item asks for the best / most likely / most nearly answer.
+Exam-item traps,f_is_hypothetical_scenario,,Whether the item is a constructed scenario (if / suppose / a defendant).
+Exam-item traps,f_is_definition_ask,3.0,Whether the item is a short What is / What are definition.
+Exam-item traps,f_is_formula_setup,,Whether the item is a standard formula / deposit / rate calculation.
+Exam-item traps,f_stem_word_count,9.0,"Word count of the question stem, ignoring lettered options."
+Exam-item traps,f_is_long_scenario,5.0,Whether the stem is a long hypo (80 or more words).
+Exam-item traps,f_mc_option_count,,How many lettered A–J options are printed.
+Exam-item traps,f_option_mean_chars,,Average character length of the lettered options.
+Exam-item traps,f_option_length_spread,,How uneven option lengths are (sample standard deviation of characters).
+Exam-item traps,f_has_escape_option,12.0,Whether an option is all/none of the above or cannot be determined.
+Exam-item traps,f_n_options,,"how many lettered options the item prints, counted from the sample CSV"
+Model / configuration features,model_family,,model id prefix
+Model / configuration features,is_preview,,the id contains 'preview'
+Model / configuration features,is_open_source,,"Gemma yes, Gemini no"
+Model / configuration features,has_custom_tools,,the id contains 'customtools'
+Model / configuration features,context_window_tokens,,published input token limit
+Model / configuration features,knowledge_cutoff_year,,published training cutoff year; blank for the -latest alias
+Model / configuration features,max_tokens_requested,,generation cap sent with the request: 1024 for the original LiteLLM-proxy run; empty = no cap sent (all OpenRouter runs)
+Model / configuration features,output_token_limit,,1024 where a cap was sent; otherwise the model's published maximum output tokens
+Model / configuration features,temperature,,"sampling temperature - NOT logged by the run, blank for every row"
+Model / configuration features,top_p,,"nucleus sampling - NOT logged by the run, blank for every row"
+Interaction features,f_context_pressure,,prompt tokens / context window - near zero on a 1M window
+Interaction features,f_output_pressure,,max_tokens_requested / output_token_limit; empty when no cap was sent
+Interaction features,f_recency_gap,,latest year named in the question minus the model cutoff year; blank when either is missing
+Interaction features,model_x_category,,"task type x model id, as a string key"
+Interaction features,f_complexity_x_capability,,"prompt tokens x (context window / 1e6); window is a published limit, not a quality score"
+Model / configuration features,api_route,,which API served this row: LiteLLM proxy (Google) or OpenRouter
